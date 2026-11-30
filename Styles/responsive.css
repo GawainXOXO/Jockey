@@ -1,0 +1,122 @@
+/* Responsive layer for all pages. Desktop (>1100px) keeps the original design. */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+body { overflow-x: hidden; }
+
+#menu-toggle { display: none; }
+
+/* ---------- Laptop / small desktop ---------- */
+@media (max-width: 1280px) {
+    #header { padding: 10px 40px; }
+    #navbar li { padding: 0 24px; }
+    #navbar li a { font-size: 20px; }
+    #hero { padding: 0 60px; }
+    #text, #feature, #upcoming, footer { padding-left: 40px; padding-right: 40px; }
+    #AboutUs, #Judul, #Look, #Events, #contactUs { padding-left: 40px; padding-right: 40px; }
+    #Icon { margin-left: 40px; margin-right: 40px; }
+}
+
+/* ---------- Tablet & phone: hamburger menu ---------- */
+@media (max-width: 900px) {
+    #header { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 20px; }
+    #header img { width: 150px; }
+
+    #menu-toggle {
+        display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        width: 44px; height: 44px; padding: 10px;
+        background: transparent; border: 0; cursor: pointer;
+    }
+    #menu-toggle span { display: block; height: 3px; background: #fff; border-radius: 2px; transition: .3s; }
+    #menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    #menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    #nav-wrap { display: none; width: 100%; order: 3; }
+    #nav-wrap.open { display: block; }
+    #navbar { flex-direction: column; align-items: stretch; padding: 8px 0 12px; }
+    #navbar li { padding: 0; }
+    #navbar li a { display: block; padding: 14px 4px; font-size: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+
+    h1 { font-size: 32px; }
+    h2 { font-size: 44px; line-height: 1.15; }
+    h3 { font-size: 34px; }
+    h4 { font-size: 24px; }
+    p  { font-size: 16px; }
+
+    /* Home */
+    #hero { height: 70vh; min-height: 380px; padding: 0 24px; }
+    #hero h2 { padding-bottom: 12px; }
+    #hero button { font-size: 18px; border-width: 3px; margin-top: 12px; }
+    #text { padding: 32px 24px 0; }
+    #text h4 { padding-top: 0; padding-bottom: 16px; font-size: 22px; }
+    #text h3 { font-size: 28px; padding-bottom: 8px; }
+    #feature { padding: 10px 16px; justify-content: center; gap: 8px; }
+    #feature .area, #feature .area2 { width: calc(50% - 8px); padding: 16px 4px; }
+    #feature .area img, #feature .area2 img { width: 100%; max-width: 160px; }
+    #feature .area h6, #feature .area2 h6 { font-size: 15px; }
+    #upcoming { padding: 40px 24px; }
+    #upcoming .box { flex-direction: column-reverse; padding: 24px; gap: 24px; }
+    #upcoming .box img { width: 100%; }
+    #upcoming .box .text h1 { font-size: 28px; }
+    #upcoming .box .text h6 { font-size: 16px; }
+    #upcoming .box .text p { margin: 16px 0; font-size: 16px; }
+    #upcoming .box .text button { font-size: 18px; padding: 12px 32px; }
+
+    /* Price */
+    #judul { padding: 32px 24px 0; }
+    #price { padding: 0 16px; }
+    #price img { width: 100%; }
+
+    /* Events */
+    #Judul { padding: 32px 24px 0; }
+    #Look { padding: 10px 16px; }
+    #for { flex-wrap: wrap; justify-content: flex-start; gap: 4px 0; }
+    #Look ul li, #Look ul li a { font-size: 18px; }
+    #Look ul li a { padding: 10px 14px; }
+    #Events { padding: 10px 16px; margin-top: 32px; justify-content: center; gap: 24px; }
+    #Events .val { width: 100%; max-width: 500px; }
+    #Events .val img { width: 100%; }
+    #Events .val button { font-size: 18px; padding: 12px 32px; }
+    #pages { padding: 40px 0; }
+    #pages p { font-size: 28px; }
+
+    /* About */
+    #AboutUs { padding: 32px 24px; }
+    #AboutUs .box, #AboutUs .box1 { flex-direction: column; padding-top: 32px; gap: 20px; }
+    #AboutUs .box1 { flex-direction: column-reverse; }
+    #AboutUs .box img, #AboutUs .box1 img { width: 100%; }
+    #AboutUs .box .text p, #AboutUs .box1 .text p { margin: 16px 0 0; font-size: 16px; }
+    #AboutUs .box1 .text h1 { margin-left: 0; }
+    #AboutUs .box1 .text p { margin-left: 0; }
+    #AboutUs .picture { padding: 32px 0 48px; }
+    #AboutUs .picture img { width: 100%; max-width: 718px; }
+
+    /* Contact */
+    #contactUs { height: auto; min-height: 0; padding: 32px 24px; }
+    #contactUs form { width: 100%; padding: 8px 0 0; }
+    #contactUs label { font-size: 18px; margin: 14px 0 8px; }
+    #contactUs input, #contactUs textarea { font-size: 16px; padding: 12px; }
+    #contactUs input[type="checkbox"] { width: auto; }
+    #contactUs .checkbox { margin-left: 0; margin-right: 20px; }
+    #contactUs input[type="submit"] { width: 100%; max-width: 100%; font-size: 20px; }
+    #Icon { margin: 32px 24px; padding: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+    #Icon h4 { font-size: 18px; margin-bottom: 14px; }
+    #Icon i { font-size: 24px; }
+
+    /* Footer */
+    footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    footer h6 { font-size: 16px; margin: 14px 0 10px; }
+    footer p { font-size: 18px; margin-top: 10px; }
+    footer a { font-size: 18px; }
+    footer .col img { width: 200px; }
+    footer .newsletter { width: 100%; }
+    footer .post input { width: 100%; max-width: 494px; font-size: 16px; height: 48px; }
+    footer button { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+    h2 { font-size: 34px; }
+    h3 { font-size: 28px; }
+    #feature .area img, #feature .area2 img { max-width: 120px; }
+    #Look ul li, #Look ul li a { font-size: 16px; }
+}

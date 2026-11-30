@@ -79,7 +79,7 @@ body {
 }
 
 #hero{
-    background-image: url("./../Assets/background\ home.png");
+    background-image: url("../Assets/background home.png");
     height: 90vh;
     background-size: cover;
     background-position: top 25% right 0;
